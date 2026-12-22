@@ -1,0 +1,641 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>تسجيل الدخول | دعوتي</title>
+
+    <style>
+
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --primary: #182D52;
+            --gold: #C5A572;
+            --bronze: #AF8561;
+            --background: #F8F6F0;
+            --white: #FFFFFF;
+            --text: #202B25;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* القائمة العلوية */
+
+        header {
+            background: var(--primary);
+            padding: 18px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            color: var(--gold);
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .home-link {
+            color: var(--white);
+            font-size: 14px;
+        }
+
+        /* الحاوية الرئيسية */
+
+        .login-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: calc(100vh - 130px);
+        }
+
+        /* الجانب الخاص بتسجيل الدخول */
+
+        .login-side {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 30px;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .welcome {
+            color: var(--bronze);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #666666;
+            font-size: 15px;
+            margin-bottom: 35px;
+        }
+
+        /* حقول تسجيل الدخول */
+
+        .input-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #D9D4CA;
+            border-radius: 10px;
+            background: var(--white);
+            font-family: inherit;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--bronze);
+            box-shadow: 0 0 0 3px rgba(197,165,114,0.18);
+        }
+
+        input[type="email"] {
+            direction: ltr;
+            text-align: right;
+        }
+
+        .password-field {
+            position: relative;
+        }
+
+        .password-field input {
+            padding-left: 75px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            font-family: inherit;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* استعادة كلمة المرور */
+
+        .forgot-password {
+            display: inline-block;
+            color: #805C40;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        /* زر الدخول */
+
+        .login-button {
+            width: 100%;
+            border: none;
+            border-radius: 10px;
+            padding: 15px;
+            background: var(--primary);
+            color: var(--gold);
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-button:hover {
+            background: #243D68;
+        }
+
+        .login-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .register-link {
+            text-align: center;
+            border-top: 1px solid #DDD7CC;
+            margin-top: 30px;
+            padding-top: 25px;
+            font-size: 14px;
+        }
+
+        .register-link a {
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        /* رسائل النظام */
+
+        #message {
+            font-size: 14px;
+            margin-top: 15px;
+            line-height: 1.8;
+        }
+
+        .error {
+            color: #B42318;
+        }
+
+        .success {
+            color: #18794E;
+        }
+
+        /* الجانب البصري الفاخر */
+
+        .brand-side {
+            background: radial-gradient(
+                ellipse at center,
+                #30486E,
+                #182D52 75%
+            );
+            padding: 60px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .invitation-card {
+            position: relative;
+            width: 100%;
+            max-width: 340px;
+            min-height: 420px;
+            border: 1px solid var(--gold);
+            padding: 50px 25px;
+            text-align: center;
+            color: var(--gold);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        .invitation-card::before {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border: 1px solid rgba(197,165,114,0.45);
+            pointer-events: none;
+        }
+
+        .ornament {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .brand-name {
+            font-size: 64px;
+            font-weight: 800;
+        }
+
+        .brand-english {
+            letter-spacing: 7px;
+            font-size: 17px;
+        }
+
+        .gold-line {
+            background: var(--gold);
+            height: 1px;
+            width: 90px;
+            margin: 25px auto;
+        }
+
+        .brand-quote {
+            font-size: 17px;
+            line-height: 2;
+        }
+
+        .brand-caption {
+            color: var(--gold);
+            margin-top: 30px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        /* أسفل الصفحة */
+
+        footer {
+            background: var(--primary);
+            color: var(--gold);
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        /* تصميم الجوال */
+
+        @media (max-width: 768px) {
+
+            .login-container {
+                grid-template-columns: 1fr;
+            }
+
+            .brand-side {
+                order: -1;
+                padding: 30px 20px;
+            }
+
+            .invitation-card {
+                min-height: 180px;
+                padding: 20px;
+            }
+
+            .brand-name {
+                font-size: 42px;
+            }
+
+            .ornament {
+                font-size: 24px;
+                margin-bottom: 5px;
+            }
+
+            .brand-english {
+                font-size: 12px;
+            }
+
+            .gold-line {
+                margin: 12px auto;
+            }
+
+            .brand-quote {
+                font-size: 12px;
+            }
+
+            .brand-caption {
+                display: none;
+            }
+
+            .login-side {
+                padding: 40px 25px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .logo {
+                font-size: 19px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- رأس الصفحة -->
+
+    <header>
+
+        <a href="index.html" class="logo">
+            دعوتي | DAWATI
+        </a>
+
+        <a href="index.html" class="home-link">
+            العودة للرئيسية
+        </a>
+
+    </header>
+
+    <main class="login-container">
+
+        <!-- نموذج تسجيل الدخول -->
+
+        <section class="login-side">
+
+            <div class="login-box">
+
+                <p class="welcome">
+                    أهلاً بك في عالم دعوتي
+                </p>
+
+                <h1>مرحباً بعودتك</h1>
+
+                <p class="description">
+                    سجّل الدخول وابدأ بصناعة لحظات لا تُنسى.
+                </p>
+
+                <form id="loginForm">
+
+                    <div class="input-group">
+
+                        <label for="email">
+                            البريد الإلكتروني
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="example@email.com"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label for="password">
+                            كلمة المرور
+                        </label>
+
+                        <div class="password-field">
+
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="أدخل كلمة المرور"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                id="togglePassword"
+                                aria-pressed="false"
+                            >
+                                إظهار
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <a
+                        href="reset-password.html"
+                        class="forgot-password"
+                    >
+                        نسيت كلمة المرور؟
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="login-button"
+                        id="loginButton"
+                    >
+                        تسجيل الدخول
+                    </button>
+
+                    <p id="message" role="status" aria-live="polite"></p>
+
+                </form>
+
+                <div class="register-link">
+
+                    ليس لديك حساب؟
+
+                    <a href="register.html">
+                        أنشئ حساباً جديداً
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- البطاقة البصرية -->
+
+        <section class="brand-side">
+
+            <div class="invitation-card">
+
+                <div class="ornament">❖</div>
+
+                <div class="brand-name">
+                    دعوتي
+                </div>
+
+                <div class="brand-english">
+                    DAWATI
+                </div>
+
+                <div class="gold-line"></div>
+
+                <p class="brand-quote">
+                    لكل مناسبة حكاية
+                    <br>
+                    ولكل حكاية دعوة
+                </p>
+
+            </div>
+
+            <p class="brand-caption">
+                لحظاتك الجميلة تبدأ بدعوة
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        جميع الحقوق محفوظة © 2026 دعوتي
+    </footer>
+
+    <!-- مكتبة Supabase -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- ملف الاتصال بقاعدة البيانات -->
+
+    <script src="supabase-config.js"></script>
+
+    <script>
+
+        const password =
+            document.getElementById("password");
+
+        const toggle =
+            document.getElementById("togglePassword");
+
+        const form =
+            document.getElementById("loginForm");
+
+        const message =
+            document.getElementById("message");
+
+        const loginButton =
+            document.getElementById("loginButton");
+
+        // إظهار وإخفاء كلمة المرور
+
+        toggle.addEventListener("click", function () {
+
+            const hidden = password.type === "password";
+
+            password.type = hidden ? "text" : "password";
+
+            toggle.textContent = hidden ? "إخفاء" : "إظهار";
+
+            toggle.setAttribute("aria-pressed", String(hidden));
+
+        });
+
+        // تسجيل الدخول
+
+        form.addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            message.textContent = "";
+
+            if (typeof db === "undefined") {
+
+                message.className = "error";
+
+                message.textContent =
+                    "لم يتم ربط قاعدة البيانات بعد.";
+
+                return;
+
+            }
+
+            const email =
+                document.getElementById("email").value.trim();
+
+            const userPassword = password.value;
+
+            loginButton.disabled = true;
+
+            loginButton.textContent = "جاري تسجيل الدخول...";
+
+            try {
+
+                const { data, error } =
+                    await db.auth.signInWithPassword({
+
+                        email: email,
+
+                        password: userPassword
+
+                    });
+
+                if (error) {
+
+                    message.className = "error";
+
+                    message.textContent =
+                        "تعذر تسجيل الدخول. تحقق من بياناتك وتأكيد بريدك الإلكتروني.";
+
+                    return;
+
+                }
+
+                message.className = "success";
+
+                message.textContent =
+                    "تم تسجيل الدخول بنجاح.";
+
+                password.value = "";
+
+                // سنفعّل الانتقال إلى لوحة التحكم
+                // بعد إنشاء ملف dashboard.html
+
+                // window.location.href = "dashboard.html";
+
+            } catch (error) {
+
+                message.className = "error";
+
+                message.textContent =
+                    "حدث خطأ في الاتصال. حاول مرة أخرى.";
+
+            } finally {
+
+                loginButton.disabled = false;
+
+                loginButton.textContent = "تسجيل الدخول";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
