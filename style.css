@@ -316,3 +316,23 @@ footer p {
         font-size: 25px;
     }
 }
+
+/* تخصيص ألوان الموقع */
+
+:root {
+    --primary: #182D52;
+    --secondary: #AF8561;
+    --gold: #FFFFFF;
+}
+
+.hero {
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+}
+
+.hero a {
+    border-radius: 20px;
+}
