@@ -1,0 +1,318 @@
+
+/* استيراد الخط العربي */
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+/* الألوان الرئيسية للموقع */
+
+:root {
+    --primary: #244D3E;
+    --secondary: #427A62;
+    --gold: #C5A572;
+    --background: #F8F6F0;
+    --white: #FFFFFF;
+    --text: #202B25;
+}
+
+/* الإعدادات العامة */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    line-height: 1.8;
+    direction: rtl;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* القائمة الرئيسية */
+
+header {
+    background: var(--white);
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    max-width: 1200px;
+    margin: auto;
+    min-height: 80px;
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav ul a {
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav ul a:hover {
+    color: var(--secondary);
+}
+
+/* زر تسجيل الدخول */
+
+nav > a {
+    background: var(--primary);
+    color: var(--white);
+    padding: 10px 24px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+nav > a:hover {
+    background: var(--secondary);
+}
+
+/* الواجهة الرئيسية */
+
+.hero {
+    min-height: 550px;
+    padding: 100px 20px;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        #244D3E,
+        #427A62
+    );
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 800;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    max-width: 650px;
+    margin-bottom: 30px;
+    color: #F0F5F2;
+}
+
+/* أزرار الواجهة */
+
+.hero a {
+    display: inline-block;
+    min-width: 210px;
+    padding: 14px 30px;
+    margin: 6px;
+    border-radius: 10px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.hero a:first-of-type {
+    background: var(--gold);
+    color: var(--text);
+}
+
+.hero a:last-of-type {
+    border: 1px solid var(--white);
+    color: var(--white);
+}
+
+.hero a:hover {
+    transform: translateY(-4px);
+}
+
+/* أقسام الموقع */
+
+#templates,
+#features {
+    max-width: 1200px;
+    margin: auto;
+    padding: 80px 25px;
+    scroll-margin-top: 100px;
+}
+
+#templates h2,
+#features h2 {
+    font-size: 32px;
+    color: var(--primary);
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+/* بطاقات القوالب */
+
+.templates {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.templates article {
+    background: var(--white);
+    padding: 40px 20px;
+    border-radius: 18px;
+    text-align: center;
+    border: 1px solid #E8E4DA;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+    transition: 0.3s;
+}
+
+.templates article:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+}
+
+.templates h3 {
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.templates p {
+    font-size: 14px;
+    color: #66736C;
+}
+
+/* قسم المميزات */
+
+#features {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+#features h2 {
+    grid-column: 1 / -1;
+}
+
+#features > div {
+    background: #EAF0EB;
+    padding: 30px 20px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+#features h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+#features p {
+    font-size: 14px;
+}
+
+/* أسفل الموقع */
+
+footer {
+    background: var(--primary);
+    color: var(--white);
+    text-align: center;
+    padding: 45px 20px;
+    scroll-margin-top: 100px;
+}
+
+footer h2 {
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+footer p {
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+/* تصميم الأجهزة اللوحية */
+
+@media (max-width: 900px) {
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .templates,
+    #features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* تصميم الجوال */
+
+@media (max-width: 600px) {
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav ul a {
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 450px;
+        padding: 60px 20px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .templates,
+    #features {
+        grid-template-columns: 1fr;
+    }
+
+    #templates,
+    #features {
+        padding: 50px 20px;
+    }
+
+    #templates h2,
+    #features h2 {
+        font-size: 25px;
+    }
+}
