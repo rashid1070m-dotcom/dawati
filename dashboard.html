@@ -1,0 +1,1187 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة التحكم | دعوتي</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #182D52;
+    --gold: #C5A572;
+    --bronze: #AF8561;
+    --ivory: #F8F6F0;
+    --white: #FFFFFF;
+    --text: #202B25;
+    --muted: #777777;
+    --border: #e7e1d6;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--ivory);
+    color: var(--text);
+}
+
+button, input, select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 245px;
+    background: var(--navy);
+    color: white;
+    padding: 30px 18px;
+    overflow-y: auto;
+}
+
+.brand {
+    color: var(--gold);
+    font-size: 42px;
+    font-weight: 900;
+    text-align: center;
+}
+
+.brand-en {
+    color: var(--gold);
+    letter-spacing: 7px;
+    text-align: center;
+    font-size: 13px;
+    margin-bottom: 40px;
+}
+
+.nav-button {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: white;
+    text-align: right;
+    padding: 15px;
+    margin-bottom: 8px;
+    border-radius: 9px;
+    font-size: 15px;
+}
+
+.nav-button:hover,
+.nav-button.active {
+    background: #ffffff15;
+    color: var(--gold);
+}
+
+.logout {
+    margin-top: 35px;
+    color: #efb6b6;
+}
+
+.main {
+    margin-right: 245px;
+    min-height: 100vh;
+}
+
+header {
+    background: white;
+    padding: 20px 30px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+header h2 {
+    color: var(--navy);
+    font-size: 20px;
+}
+
+.user {
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.content {
+    padding: 30px;
+    max-width: 1450px;
+    margin: auto;
+}
+
+.welcome {
+    background: linear-gradient(120deg, #182D52, #30496c);
+    color: white;
+    padding: 35px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    color: var(--gold);
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.btn {
+    border: 0;
+    border-radius: 9px;
+    padding: 11px 20px;
+    font-weight: 700;
+    font-size: 14px;
+    background: var(--navy);
+    color: var(--gold);
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.btn-light {
+    background: #eee8dd;
+    color: var(--navy);
+}
+
+.btn-danger {
+    background: #fce7e7;
+    color: #a52b2b;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.stat {
+    background: white;
+    padding: 23px;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+}
+
+.stat span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.stat strong {
+    display: block;
+    color: var(--navy);
+    font-size: 35px;
+    margin-top: 8px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.panel h2 {
+    color: var(--navy);
+    font-size: 21px;
+}
+
+.invitation {
+    border: 1px solid var(--border);
+    border-right: 4px solid var(--gold);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 14px;
+}
+
+.invitation h3 {
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.invitation p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    background: #eee8dd;
+    color: var(--navy);
+}
+
+.status.active {
+    background: #dff3e7;
+    color: #176744;
+}
+
+.empty {
+    padding: 35px 10px;
+    text-align: center;
+    color: var(--muted);
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d6d1c7;
+    border-radius: 9px;
+    background: white;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: var(--gold);
+}
+
+.field {
+    margin-bottom: 17px;
+}
+
+dialog {
+    width: min(500px, 92vw);
+    max-height: 90vh;
+    overflow: auto;
+    margin: auto;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 28px;
+}
+
+dialog::backdrop {
+    background: #182D5299;
+}
+
+dialog h2 {
+    color: var(--navy);
+    margin-bottom: 20px;
+}
+
+.message:not(:empty) {
+    padding: 13px;
+    margin-bottom: 15px;
+    border-radius: 9px;
+    background: #dff3e7;
+    color: #176744;
+}
+
+.message.error {
+    background: #fce7e7;
+    color: #a52b2b;
+}
+
+.guest-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.guest-row select {
+    width: auto;
+}
+
+.loading {
+    padding: 70px 20px;
+    text-align: center;
+    color: var(--navy);
+}
+
+@media(max-width: 1050px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 750px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        padding: 15px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .brand {
+        width: 100%;
+        font-size: 30px;
+    }
+
+    .brand-en {
+        width: 100%;
+        margin-bottom: 12px;
+    }
+
+    .nav-button {
+        width: auto;
+        flex: 1 1 auto;
+        font-size: 12px;
+        padding: 9px;
+        margin: 0;
+        text-align: center;
+    }
+
+    .main {
+        margin-right: 0;
+    }
+
+    .content {
+        padding: 15px;
+    }
+
+    header {
+        padding: 15px;
+    }
+
+    .welcome {
+        padding: 24px;
+    }
+
+    .welcome h1 {
+        font-size: 23px;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .stat {
+        padding: 15px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="loading" class="loading">
+    جاري التحقق من حسابك...
+</div>
+
+<div id="app" hidden>
+
+<aside class="sidebar">
+
+    <div class="brand">دعوتي</div>
+    <div class="brand-en">DAWATI</div>
+
+    <button class="nav-button active" id="homeNav">
+        الرئيسية
+    </button>
+
+    <button class="nav-button" id="invitationsNav">
+        دعواتي
+    </button>
+
+    <button class="nav-button" id="createNav">
+        إنشاء دعوة
+    </button>
+
+    <button class="nav-button" id="guestsNav">
+        المدعوون
+    </button>
+
+    <button class="nav-button logout" id="logoutBtn">
+        تسجيل الخروج
+    </button>
+
+</aside>
+
+<main class="main">
+
+<header>
+    <h2>لوحة التحكم</h2>
+    <div class="user" id="userName"></div>
+</header>
+
+<div class="content">
+
+    <div id="message" class="message" role="status"></div>
+
+    <section id="homeSection">
+
+        <div class="welcome">
+            <h1 id="welcomeTitle">مرحباً بك في دعوتي</h1>
+            <p>اصنع ذكريات تستحق الاحتفال.</p>
+            <button class="btn btn-gold" id="createBtn">
+                + إنشاء دعوة جديدة
+            </button>
+        </div>
+
+        <div class="stats">
+
+            <div class="stat">
+                <span>إجمالي الدعوات</span>
+                <strong id="totalInvitations">—</strong>
+            </div>
+
+            <div class="stat">
+                <span>الدعوات النشطة</span>
+                <strong id="activeInvitations">—</strong>
+            </div>
+
+            <div class="stat">
+                <span>إجمالي المدعوين</span>
+                <strong id="totalGuests">—</strong>
+            </div>
+
+            <div class="stat">
+                <span>تأكيدات الحضور</span>
+                <strong id="acceptedGuests">—</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="panel" id="invitationsSection">
+
+        <div class="panel-head">
+            <h2>دعواتي</h2>
+            <button class="btn" id="addInvitation">
+                + دعوة جديدة
+            </button>
+        </div>
+
+        <div id="invitationsList"></div>
+
+    </section>
+
+    <section class="panel" id="guestsSection" hidden>
+
+        <div class="panel-head">
+            <h2>إدارة المدعوين</h2>
+        </div>
+
+        <div class="field">
+            <label for="guestInvitation">اختر الدعوة</label>
+            <select id="guestInvitation"></select>
+        </div>
+
+        <form id="guestForm">
+
+            <div class="field">
+                <label for="guestName">اسم المدعو</label>
+                <input id="guestName" maxlength="200" required>
+            </div>
+
+            <button class="btn" type="submit">
+                إضافة مدعو
+            </button>
+
+        </form>
+
+        <div id="guestsList"></div>
+
+    </section>
+
+</div>
+
+</main>
+
+</div>
+
+<dialog id="invitationDialog">
+
+    <h2 id="dialogTitle">إنشاء دعوة جديدة</h2>
+
+    <form id="invitationForm">
+
+        <div class="field">
+            <label for="title">عنوان المناسبة</label>
+            <input id="title"
+                   placeholder="مثال: حفل زفاف"
+                   maxlength="200"
+                   required>
+        </div>
+
+        <div class="field">
+            <label for="eventDate">تاريخ المناسبة</label>
+            <input type="date" id="eventDate">
+        </div>
+
+        <div class="field">
+            <label for="venue">مكان المناسبة</label>
+            <input id="venue" maxlength="500">
+        </div>
+
+        <div class="field">
+            <label for="status">حالة الدعوة</label>
+            <select id="status">
+                <option value="draft">مسودة</option>
+                <option value="active">نشطة</option>
+                <option value="archived">مؤرشفة</option>
+            </select>
+        </div>
+
+        <div id="dialogMessage" class="message" role="status"></div>
+
+        <div class="actions">
+
+            <button class="btn" type="submit" id="saveBtn">
+                حفظ الدعوة
+            </button>
+
+            <button class="btn btn-light" type="button" id="cancelBtn">
+                إلغاء
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+let currentUser = null;
+let invitations = [];
+let editingId = null;
+
+const statusLabels = {
+    draft: "مسودة",
+    active: "نشطة",
+    archived: "مؤرشفة"
+};
+
+function notify(text, error = false, target = "message") {
+    $(target).textContent = text;
+    $(target).className = error ? "message error" : "message";
+}
+
+function element(tag, text, className) {
+    const node = document.createElement(tag);
+
+    if (text !== undefined) {
+        node.textContent = text;
+    }
+
+    if (className) {
+        node.className = className;
+    }
+
+    return node;
+}
+
+function actionButton(text, handler, className = "btn") {
+    const button = element("button", text, className);
+    button.type = "button";
+    button.addEventListener("click", handler);
+    return button;
+}
+
+function showSection(section) {
+    $("homeSection").hidden = section !== "home";
+    $("invitationsSection").hidden = section === "guests";
+    $("guestsSection").hidden = section !== "guests";
+
+    document.querySelectorAll(".nav-button")
+        .forEach(button => button.classList.remove("active"));
+
+    const nav = {
+        home: "homeNav",
+        invitations: "invitationsNav",
+        guests: "guestsNav"
+    };
+
+    $(nav[section]).classList.add("active");
+}
+
+// التحقق من تسجيل الدخول
+
+async function initialize() {
+
+    if (typeof db === "undefined") {
+        $("loading").textContent =
+            "تعذر الاتصال بقاعدة البيانات.";
+        return;
+    }
+
+    try {
+
+        const { data, error } = await db.auth.getUser();
+
+        if (error || !data.user) {
+            location.replace("login.html");
+            return;
+        }
+
+        currentUser = data.user;
+
+        const name =
+            currentUser.user_metadata?.full_name ||
+            currentUser.email ||
+            "مستخدم دعوتي";
+
+        $("userName").textContent = name;
+
+        $("welcomeTitle").textContent =
+            "مرحباً بك، " + name;
+
+        $("loading").hidden = true;
+        $("app").hidden = false;
+
+        db.auth.onAuthStateChange(event => {
+            if (event === "SIGNED_OUT") {
+                location.replace("login.html");
+            }
+        });
+
+        await refreshData();
+
+    } catch {
+        $("loading").textContent =
+            "تعذر التحقق من الحساب. أعد تحميل الصفحة.";
+    }
+}
+
+// تحميل الدعوات والإحصائيات
+
+async function refreshData() {
+
+    try {
+
+        const results = await Promise.all([
+
+            db.from("invitations")
+                .select("*")
+                .eq("user_id", currentUser.id)
+                .order("created_at", { ascending: false })
+                .limit(1000),
+
+            db.from("invitations")
+                .select("id", { count: "exact", head: true })
+                .eq("user_id", currentUser.id),
+
+            db.from("invitations")
+                .select("id", { count: "exact", head: true })
+                .eq("user_id", currentUser.id)
+                .eq("status", "active"),
+
+            db.from("guests")
+                .select("id", { count: "exact", head: true }),
+
+            db.from("guests")
+                .select("id", { count: "exact", head: true })
+                .eq("rsvp", "accepted")
+
+        ]);
+
+        if (results.some(result => result.error)) {
+            throw new Error("Data loading failed");
+        }
+
+        invitations = results[0].data || [];
+
+        $("totalInvitations").textContent = results[1].count;
+        $("activeInvitations").textContent = results[2].count;
+        $("totalGuests").textContent = results[3].count;
+        $("acceptedGuests").textContent = results[4].count;
+
+        renderInvitations();
+        populateGuestInvitations();
+
+        if (!$("guestsSection").hidden) {
+            await loadGuests();
+        }
+
+    } catch {
+
+        notify("تعذر تحميل البيانات. حاول تحديث الصفحة.", true);
+
+    }
+}
+
+// عرض الدعوات
+
+function renderInvitations() {
+
+    const list = $("invitationsList");
+    list.replaceChildren();
+
+    if (!invitations.length) {
+        list.append(
+            element("p", "لم تنشئ أي دعوة بعد.", "empty")
+        );
+        return;
+    }
+
+    for (const invitation of invitations) {
+
+        const card = element("article", undefined, "invitation");
+
+        card.append(
+            element("h3", invitation.title),
+            element("p", "التاريخ: " + (invitation.event_date || "غير محدد")),
+            element("p", "المكان: " + (invitation.venue || "غير محدد")),
+            element(
+                "span",
+                statusLabels[invitation.status],
+                "status " + invitation.status
+            )
+        );
+
+        const actions = element("div", undefined, "actions");
+
+        actions.append(
+
+            actionButton("تعديل", () => {
+                openInvitation(invitation);
+            }),
+
+            actionButton("المدعوون", async () => {
+                showSection("guests");
+                $("guestInvitation").value = invitation.id;
+                await loadGuests();
+            }, "btn btn-light"),
+
+            actionButton("حذف", () => {
+                deleteInvitation(invitation.id);
+            }, "btn btn-danger")
+
+        );
+
+        card.append(actions);
+        list.append(card);
+    }
+}
+
+// فتح نموذج إنشاء أو تعديل دعوة
+
+function openInvitation(invitation = null) {
+
+    $("invitationForm").reset();
+    notify("", false, "dialogMessage");
+
+    editingId = invitation ? invitation.id : null;
+
+    $("dialogTitle").textContent =
+        invitation ? "تعديل الدعوة" : "إنشاء دعوة جديدة";
+
+    if (invitation) {
+        $("title").value = invitation.title;
+        $("eventDate").value = invitation.event_date || "";
+        $("venue").value = invitation.venue || "";
+        $("status").value = invitation.status;
+    }
+
+    $("invitationDialog").showModal();
+}
+
+// حفظ الدعوة
+
+$("invitationForm").addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const title = $("title").value.trim();
+
+    if (!title) {
+        notify("أدخل عنوان المناسبة.", true, "dialogMessage");
+        return;
+    }
+
+    const payload = {
+        title: title,
+        event_date: $("eventDate").value || null,
+        venue: $("venue").value.trim() || null,
+        status: $("status").value
+    };
+
+    $("saveBtn").disabled = true;
+
+    try {
+
+        let result;
+
+        if (editingId) {
+
+            result = await db.from("invitations")
+                .update(payload)
+                .eq("id", editingId)
+                .eq("user_id", currentUser.id)
+                .select("id")
+                .single();
+
+        } else {
+
+            result = await db.from("invitations")
+                .insert({
+                    ...payload,
+                    user_id: currentUser.id
+                })
+                .select("id")
+                .single();
+
+        }
+
+        if (result.error) throw result.error;
+
+        $("invitationDialog").close();
+
+        notify("تم حفظ الدعوة بنجاح.");
+
+        await refreshData();
+
+    } catch {
+
+        notify("تعذر حفظ الدعوة.", true, "dialogMessage");
+
+    } finally {
+
+        $("saveBtn").disabled = false;
+
+    }
+});
+
+// حذف الدعوة
+
+async function deleteInvitation(id) {
+
+    if (!confirm("هل تريد حذف الدعوة وجميع المدعوين المرتبطين بها؟")) {
+        return;
+    }
+
+    try {
+
+        const { error } = await db.from("invitations")
+            .delete()
+            .eq("id", id)
+            .eq("user_id", currentUser.id)
+            .select("id")
+            .single();
+
+        if (error) throw error;
+
+        notify("تم حذف الدعوة.");
+
+        await refreshData();
+
+    } catch {
+
+        notify("تعذر حذف الدعوة.", true);
+
+    }
+}
+
+// تجهيز قائمة الدعوات للمدعوين
+
+function populateGuestInvitations() {
+
+    const select = $("guestInvitation");
+    const previous = select.value;
+
+    select.replaceChildren();
+
+    select.append(element("option", "اختر الدعوة"));
+    select.options[0].value = "";
+
+    for (const invitation of invitations) {
+
+        const option = element("option", invitation.title);
+        option.value = invitation.id;
+        select.append(option);
+
+    }
+
+    if (invitations.some(item => item.id === previous)) {
+        select.value = previous;
+    }
+
+    $("guestForm").hidden = !select.value;
+}
+
+// عرض المدعوين
+
+async function loadGuests() {
+
+    const invitationId = $("guestInvitation").value;
+    const list = $("guestsList");
+
+    list.replaceChildren();
+
+    $("guestForm").hidden = !invitationId;
+
+    if (!invitationId) {
+        list.append(element("p", "اختر دعوة أولاً.", "empty"));
+        return;
+    }
+
+    try {
+
+        const { data, error } = await db.from("guests")
+            .select("*")
+            .eq("invitation_id", invitationId)
+            .order("created_at", { ascending: false })
+            .limit(1000);
+
+        if (error) throw error;
+
+        if ($("guestInvitation").value !== invitationId) {
+            return;
+        }
+
+        list.replaceChildren();
+
+        if (!data.length) {
+            list.append(element("p", "لا يوجد مدعوون.", "empty"));
+            return;
+        }
+
+        for (const guest of data) {
+
+            const row = element("div", undefined, "guest-row");
+            const select = element("select");
+
+            const states = {
+                pending: "بانتظار الرد",
+                accepted: "أكد الحضور",
+                declined: "اعتذر"
+            };
+
+            for (const [value, label] of Object.entries(states)) {
+
+                const option = element("option", label);
+                option.value = value;
+                select.append(option);
+
+            }
+
+            select.value = guest.rsvp;
+
+            select.setAttribute("aria-label", "حالة حضور " + guest.name);
+
+            select.addEventListener("change", async () => {
+
+                select.disabled = true;
+
+                try {
+
+                    const { error } = await db.from("guests")
+                        .update({ rsvp: select.value })
+                        .eq("id", guest.id)
+                        .select("id")
+                        .single();
+
+                    if (error) throw error;
+
+                    notify("تم تحديث حالة الحضور.");
+                    await refreshData();
+
+                } catch {
+
+                    notify("تعذر تحديث حالة الحضور.", true);
+                    select.value = guest.rsvp;
+
+                } finally {
+
+                    select.disabled = false;
+
+                }
+
+            });
+
+            row.append(
+
+                element("strong", guest.name),
+
+                select,
+
+                actionButton("حذف", async () => {
+
+                    if (!confirm("هل تريد حذف هذا المدعو؟")) {
+                        return;
+                    }
+
+                    try {
+
+                        const { error } = await db.from("guests")
+                            .delete()
+                            .eq("id", guest.id)
+                            .select("id")
+                            .single();
+
+                        if (error) throw error;
+
+                        notify("تم حذف المدعو.");
+                        await refreshData();
+
+                    } catch {
+
+                        notify("تعذر حذف المدعو.", true);
+
+                    }
+
+                }, "btn btn-danger")
+
+            );
+
+            list.append(row);
+
+        }
+
+    } catch {
+
+        notify("تعذر تحميل المدعوين.", true);
+
+    }
+}
+
+// إضافة مدعو
+
+$("guestForm").addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const name = $("guestName").value.trim();
+    const invitationId = $("guestInvitation").value;
+
+    if (!name || !invitationId) return;
+
+    const button = event.currentTarget.querySelector("button");
+    button.disabled = true;
+
+    try {
+
+        const { error } = await db.from("guests").insert({
+            invitation_id: invitationId,
+            name: name,
+            rsvp: "pending"
+        });
+
+        if (error) throw error;
+
+        $("guestName").value = "";
+
+        notify("تمت إضافة المدعو.");
+
+        await refreshData();
+
+    } catch {
+
+        notify("تعذر إضافة المدعو.", true);
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+});
+
+// تسجيل الخروج
+
+$("logoutBtn").addEventListener("click", async () => {
+
+    try {
+
+        const { error } = await db.auth.signOut();
+
+        if (error) throw error;
+
+        location.replace("login.html");
+
+    } catch {
+
+        notify("تعذر تسجيل الخروج. حاول مرة أخرى.", true);
+
+    }
+
+});
+
+// ربط أزرار التنقل
+
+$("homeNav").onclick = () => showSection("home");
+
+$("invitationsNav").onclick = () => showSection("invitations");
+
+$("createNav").onclick = () => openInvitation();
+
+$("createBtn").onclick = () => openInvitation();
+
+$("addInvitation").onclick = () => openInvitation();
+
+$("cancelBtn").onclick = () => $("invitationDialog").close();
+
+$("guestsNav").onclick = async () => {
+    showSection("guests");
+    await loadGuests();
+};
+
+$("guestInvitation").onchange = loadGuests;
+
+initialize();
+
+</script>
+
+</body>
+</html>
